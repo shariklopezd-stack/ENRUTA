@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ENRUTA - Domiciliarios</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>ENRUTA</h1>
+        <p>Sistema de Gestión de Domicilios</p>
+    </header>
+
+    <main>
+
+        <section class="formulario">
+
+            <h2>Registrar domiciliario</h2>
+
+            <form action="/registrar" method="POST">
+
+                <label>Nombre completo</label>
+                <input type="text" name="nombre" placeholder="Ingrese el nombre" required>
+
+                <label>Teléfono</label>
+                <input type="text" name="telefono" placeholder="Ingrese el teléfono" required>
+
+                <button type="submit">Registrar domiciliario</button>
+
+            </form>
+
+        </section>
+
+        <section class="listado">
+
+            <h2>Domiciliarios registrados</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for domiciliario in domiciliarios %}
+
+                    <tr>
+                        <td>{{ domiciliario.id }}</td>
+                        <td>{{ domiciliario.nombre }}</td>
+                        <td>{{ domiciliario.telefono }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
