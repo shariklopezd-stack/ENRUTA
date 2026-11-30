@@ -1,26 +1,36 @@
-const formulario =
-document.getElementById("registroForm");
+const formulario = document.getElementById("registroForm");
 
 formulario.addEventListener("submit", function(e){
 
     e.preventDefault();
 
     alert(
-        "Registro exitoso. Ahora selecciona un domiciliario."
+        "✅ Registro exitoso. Ahora selecciona un domiciliario."
     );
 
-    document.getElementById("registro")
-    .style.display = "none";
+    // Ocultar formulario
+    document.getElementById("registro").style.display = "none";
 
-    document.getElementById("domiciliarios")
-    .style.display = "block";
+    // Mostrar domiciliarios
+    document.getElementById("domiciliarios").style.display = "block";
+
+    // Mostrar menú lateral
+    document.querySelector(".sidebar").style.display = "block";
+
+    // Mover contenido a la derecha
+    document.body.style.marginLeft = "260px";
+
 });
 
 function seleccionar(nombre){
 
     document.getElementById("mensaje").innerHTML =
-    "✅ Has seleccionado a " +
+    "✅ Has seleccionado a <strong>" +
     nombre +
-    " para realizar tus entregas.";
+    "</strong> para realizar tus entregas.";
+
+    document.getElementById("mensaje").scrollIntoView({
+        behavior: "smooth"
+    });
 
 }
