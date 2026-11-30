@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnRuta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2 class="logo">ENRUTA</h2>
+
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Domiciliarios</a></li>
+            <li><a href="#">Servicios</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="imagenes/logo.png" alt="Logo EnRuta" class="logo">
+    <h1>Encuentra el domiciliario ideal para tu negocio</h1>
+    <p>Registrate y selecciona un domiciliario disponible.</p>
+</section>
+
+<section id="registro" class="registro">
+
+    <h2>Registro de Negocio</h2>
+
+    <form id="registroForm">
+
+        <input
+            type="text"
+            placeholder="Nombre del negocio"
+            required
+        >
+
+        <input
+            type="email"
+            placeholder="Correo electrónico"
+            required
+        >
+
+        <input
+            type="text"
+            placeholder="Dirección"
+            required
+        >
+
+        <input
+            type="password"
+            placeholder="Contraseña"
+            required
+        >
+
+        <button type="submit">
+            Registrarme
+        </button>
+
+    </form>
+
+</section>
+
+<section id="domiciliarios" class="domiciliarios">
+
+    <h2>Domiciliarios Disponibles</h2>
+
+    <div class="contenedor-cards">
+
+        <div class="card">
+             <img src="imagenes/didier.png" alt="Didier Jaramillo">
+
+            <h3>Didier Jaramillo</h3>
+
+            <p>⭐ 4.9</p>
+            <p>🏍 Motocicleta</p>
+            <p>150 entregas</p>
+
+            <button onclick="seleccionar('Didier Jaramillo')">
+                Seleccionar
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/melany.png" alt="Melany Valencia">
+
+            <h3>Melany Valencia</h3>
+
+            <p>⭐ 4.8</p>
+            <p>🚲 Bicicleta</p>
+            <p>120 entregas</p>
+
+            <button onclick="seleccionar('Melany Valencia')">
+                Seleccionar
+            </button>
+        </div>
+
+        <div class="card">
+             <img src="imagenes/sharik.png" alt="Sharik Duarte">
+
+            <h3>Sharik Duarte</h3>
+
+            <p>⭐ 5.0</p>
+            <p>🏍 Motocicleta</p>
+            <p>220 entregas</p>
+
+            <button onclick="seleccionar('Sharik Duarte')">
+                Seleccionar
+            </button>
+        </div>
+        <div class="card">
+             <img src="imagenes/natalia.png" alt="Natalia Ortiz">
+
+            <h3>Natalia Ortiz</h3>
+
+            <p>⭐ 4.5</p>
+            <p>🏍 Motocicleta</p>
+            <p>180 entregas</p>
+
+            <button onclick="seleccionar('Natalia Ortiz')">
+                Seleccionar
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<div id="mensaje"></div>
+
+<footer>
+    <p>© 2026 ENRUTA</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
