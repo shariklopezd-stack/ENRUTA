@@ -1,5 +1,5 @@
 
-from flask import Flask, request
+from flask import Flask, request, render_template
 from flask_login import (
     LoginManager, UserMixin, login_user,
     login_required, logout_user, current_user
@@ -59,7 +59,7 @@ def cargar_empresa(id_empresa):
 
 @app.route("/")
 def inicio():
-    return "Bienvenidos a EnRuta"
+    return render_template("index.html")
 
 
 @app.route("/probar-db")
@@ -153,6 +153,52 @@ def iniciar_sesion():
 
     return {"error": "Correo o contraseña incorrectos"}, 401
 
+@app.route("/empresas", methods=["GET"])
+@login_required
+def consultar_empresas():
+
+    conexion = obtener_conexion()
+
+    empresas = conexion.execute("""
+        SELECT id_empresa, nombre_negocio, correo, direccion, fecha_registro
+        FROM empresas
+    """).fetchall()
+
+    conexion.close()
+
+    return {
+        "empresas": [dict(empresa) for empresa in empresas]
+    }
+
+@app.route("/editar-empresa", methods=["PUT"])
+@login_required
+def editar_empresa():
+
+    nombre = request.form.get("nombre_negocio")
+    correo = request.form.get("correo")
+    direccion = request.form.get("direccion")
+
+    if not all([nombre, correo, direccion]):
+        return {"error": "Todos los campos son obligatorios"}, 400
+
+    conexion = obtener_conexion()
+
+    try:
+        conexion.execute("""
+            UPDATE empresas
+            SET nombre_negocio = ?, correo = ?, direccion = ?
+            WHERE id_empresa = ?
+        """, (nombre, correo, direccion, current_user.id))
+
+        conexion.commit()
+
+        return {"mensaje": "Datos actualizados correctamente"}
+
+    except sqlite3.IntegrityError:
+        return {"error": "Ese correo ya está registrado"}, 409
+
+    finally:
+        conexion.close()
 
 # Ruta privada de prueba
 @app.route("/mi-cuenta")
