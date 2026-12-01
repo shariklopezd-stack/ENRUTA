@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnRuta · Gestión de Servicios</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success-bg: #dcfce7;
+      --success-text: #15803d;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(79, 70, 229, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 42%),
+        radial-gradient(circle at top right, rgba(14, 165, 233, 0.10), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 28px 18px 48px;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .barra-superior {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marca-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .marca-titulo {
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .marca-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    nav a.activo {
+      background: #ffffff;
+      color: #3730a3;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .tarjeta {
+      background: var(--surface);
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .subtitulo {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      gap: 7px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface-soft);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    .check-linea {
+      flex-direction: row;
+      align-items: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 18px;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    button,
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #ffffff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    button:hover,
+    .btn-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-principal {
+      padding: 12px 22px;
+      font-size: 14px;
+    }
+
+    .btn-cancelar {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      box-shadow: none;
+    }
+
+    .btn-cancelar:hover {
+      background: #fecaca;
+      box-shadow: none;
+    }
+
+    .btn-secundario {
+      background: #f1f5f9;
+      color: #334155;
+      box-shadow: none;
+      margin-left: 8px;
+    }
+
+    .btn-secundario:hover {
+      background: #e2e8f0;
+      box-shadow: none;
+    }
+
+    .cabecera-tabla {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filtros {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .filtros a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .filtros a:hover {
+      color: var(--text);
+    }
+
+    .filtros a.activo {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .msg-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #bbf7d0;
+      padding: 13px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .msg-err {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+      padding: 13px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .tabla-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: #fafbff;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-cancelado {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .acciones form {
+      margin: 0;
+    }
+
+    .vacio {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="barra-superior">
+      <div class="marca">
+        <div class="marca-badge">ER</div>
+        <div>
+          <div class="marca-titulo">EnRuta · Sistema de Gestión</div>
+          <div class="marca-sub">Catálogo de servicios y control de pedidos</div>
+        </div>
+      </div>
+      <nav>
+        <a href="/servicios" class="activo">Gestionar Servicios</a>
+        <a href="/pedidos">Gestionar Pedidos</a>
+      </nav>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="{{ 'msg-ok' if cat == 'ok' else 'msg-err' }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if servicio_editar %}
+      <div class="tarjeta">
+        <h1>Editar Servicio #{{ servicio_editar.id }}</h1>
+        <p class="subtitulo">Modifica los datos del servicio seleccionado y guarda los cambios.</p>
+        <form method="POST" action="/servicios/editar/{{ servicio_editar.id }}">
+          <div class="grid-form">
+            <label>
+              Nombre del servicio
+              <input type="text" name="nombre" required value="{{ servicio_editar.nombre }}" />
+            </label>
+            <label>
+              Categoría / descripción
+              <input type="text" name="categoria" value="{{ servicio_editar.categoria or '' }}" />
+            </label>
+            <label>
+              Precio unitario
+              <input type="number" name="precio" step="0.01" min="0.01" required value="{{ servicio_editar.precio }}" />
+            </label>
+          </div>
+          <label class="check-linea">
+            <input type="checkbox" name="disponible" {{ 'checked' if servicio_editar.disponible else '' }} />
+            Disponible para pedidos
+          </label>
+          <button type="submit" class="btn-principal">Guardar cambios</button>
+          <a href="/servicios" class="btn-link btn-secundario">Cancelar edición</a>
+        </form>
+      </div>
+    {% else %}
+      <div class="tarjeta">
+        <h1>Registrar Servicio</h1>
+        <p class="subtitulo">Agrega un nuevo servicio al catálogo con su categoría, tarifa y disponibilidad.</p>
+        <form method="POST">
+          <div class="grid-form">
+            <label>
+              Nombre del servicio
+              <input type="text" name="nombre" required placeholder="Ej. Envío express urbano" />
+            </label>
+            <label>
+              Categoría / descripción
+              <input type="text" name="categoria" placeholder="Ej. Mensajería" />
+            </label>
+            <label>
+              Precio unitario
+              <input type="number" name="precio" step="0.01" min="0.01" required placeholder="Ej. 12000" />
+            </label>
+          </div>
+          <label class="check-linea">
+            <input type="checkbox" name="disponible" checked />
+            Disponible para pedidos
+          </label>
+          <button type="submit" class="btn-principal">Registrar servicio</button>
+        </form>
+      </div>
+    {% endif %}
+
+    <div class="tarjeta">
+      <div class="cabecera-tabla">
+        <h2>Consultar Servicios</h2>
+        <div class="filtros">
+          <a href="/servicios?estado=todos" class="{{ 'activo' if filtro_estado == 'todos' else '' }}">Todos</a>
+          <a href="/servicios?estado=activos" class="{{ 'activo' if filtro_estado == 'activos' else '' }}">Activos</a>
+          <a href="/servicios?estado=cancelados" class="{{ 'activo' if filtro_estado == 'cancelados' else '' }}">Cancelados</a>
+        </div>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in servicios %}
+            <tr>
+              <td>#{{ s.id }}</td>
+              <td><strong>{{ s.nombre }}</strong></td>
+              <td>{{ s.categoria or "-" }}</td>
+              <td><strong>${{ "%.2f"|format(s.precio) }}</strong></td>
+              <td>
+                {% if s.estado == 'Cancelado' %}
+                  <span class="badge-cancelado">Cancelado</span>
+                {% elif s.disponible %}
+                  <span class="badge-ok">Activo · Disponible</span>
+                {% else %}
+                  <span class="badge-cancelado">Activo · No disponible</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="acciones">
+                  <a href="/servicios?editar={{ s.id }}" class="btn-link">Editar</a>
+                  {% if s.estado != 'Cancelado' %}
+                    <form method="POST" action="/servicios/cancelar/{{ s.id }}" onsubmit="return confirm('¿Cancelar este registro de servicio?');">
+                      <button type="submit" class="btn-cancelar">Cancelar</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" class="vacio">No hay servicios registrados para este filtro.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
