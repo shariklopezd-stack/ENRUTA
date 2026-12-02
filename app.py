@@ -332,6 +332,96 @@ def cerrar_sesion():
 
 
 # --------------------------------------------------
+# CLIENTES
+# --------------------------------------------------
+
+@app.route("/clientes", methods=["GET", "POST"])
+def gestionar_clientes():
+
+    db = get_db()
+
+    if request.method == "POST":
+
+        nombre = (request.form.get("nombre") or "").strip()
+        telefono = (request.form.get("telefono") or "").strip()
+        correo = (request.form.get("correo") or "").strip()
+
+        if not nombre:
+            flash("El nombre del cliente es obligatorio.", "error")
+            return redirect(url_for("gestionar_clientes"))
+
+        db.execute("""
+            INSERT INTO clientes (nombre, telefono, correo)
+            VALUES (?, ?, ?)
+        """, (nombre, telefono, correo))
+
+        db.commit()
+
+        flash("Cliente registrado correctamente.", "ok")
+        return redirect(url_for("gestionar_clientes"))
+
+    clientes = db.execute("""
+        SELECT * FROM clientes ORDER BY id DESC
+    """).fetchall()
+
+    return render_template("clientes.html", clientes=clientes)
+
+
+@app.route("/clientes/editar/<int:cliente_id>", methods=["POST"])
+def editar_cliente(cliente_id):
+
+    db = get_db()
+
+    nombre = (request.form.get("nombre") or "").strip()
+    telefono = (request.form.get("telefono") or "").strip()
+    correo = (request.form.get("correo") or "").strip()
+
+    if not nombre:
+        flash("El nombre es obligatorio.", "error")
+        return redirect(url_for("gestionar_clientes"))
+
+    cliente = db.execute(
+        "SELECT id FROM clientes WHERE id = ?",
+        (cliente_id,)
+    ).fetchone()
+
+    if not cliente:
+        flash("El cliente no existe.", "error")
+        return redirect(url_for("gestionar_clientes"))
+
+    db.execute("""
+        UPDATE clientes
+        SET nombre = ?, telefono = ?, correo = ?
+        WHERE id = ?
+    """, (nombre, telefono, correo, cliente_id))
+
+    db.commit()
+
+    flash("Cliente actualizado correctamente.", "ok")
+    return redirect(url_for("gestionar_clientes"))
+
+
+@app.route("/clientes/eliminar/<int:cliente_id>", methods=["POST"])
+def eliminar_cliente(cliente_id):
+
+    db = get_db()
+
+    try:
+        db.execute(
+            "DELETE FROM clientes WHERE id = ?",
+            (cliente_id,)
+        )
+        db.commit()
+        flash("Cliente eliminado correctamente.", "ok")
+
+    except sqlite3.IntegrityError:
+        db.rollback()
+        flash("No se puede eliminar: el cliente tiene pedidos registrados.", "error")
+
+    return redirect(url_for("gestionar_clientes"))
+
+
+# --------------------------------------------------
 # SERVICIOS
 # --------------------------------------------------
 

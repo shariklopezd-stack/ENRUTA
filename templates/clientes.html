@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENRUTA | Clientes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 25px;
+            color: #222;
+        }
+        .contenedor {
+            max-width: 950px;
+            margin: auto;
+        }
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 11px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 6px;
+            background: #eb3525;
+            color: white;
+            cursor: pointer;
+        }
+        .eliminar {
+            background: #555;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #f5f5f5; }
+        a { color: #eb3525; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+
+    <h1>Gestión de clientes</h1>
+    <p>Registra y administra los clientes de ENRUTA.</p>
+
+    <div class="panel">
+        <h2>Registrar cliente</h2>
+        <form method="POST" action="{{ url_for('gestionar_clientes') }}">
+            <input type="text" name="nombre" placeholder="Nombre completo" required>
+            <input type="text" name="telefono" placeholder="Teléfono">
+            <input type="email" name="correo" placeholder="Correo electrónico">
+            <button type="submit">Registrar cliente</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Consultar clientes</h2>
+
+        {% if clientes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td>{{ cliente.nombre }}</td>
+                    <td>{{ cliente.telefono }}</td>
+                    <td>{{ cliente.correo }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('editar_cliente', cliente_id=cliente.id) }}">
+                            <input name="nombre" value="{{ cliente.nombre }}" required>
+                            <input name="telefono" value="{{ cliente.telefono or '' }}">
+                            <input name="correo" type="email" value="{{ cliente.correo or '' }}">
+                            <button type="submit">Guardar</button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('eliminar_cliente', cliente_id=cliente.id) }}"
+                              onsubmit="return confirm('¿Eliminar este cliente?')">
+                            <button class="eliminar" type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No hay clientes registrados.</p>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('inicio') }}">Volver al inicio</a>
+
+</div>
+</body>
+</html>
