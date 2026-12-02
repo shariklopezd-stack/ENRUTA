@@ -124,16 +124,13 @@ async function cerrarSesion() {
             return;
         }
 
-        // Ocultar el área de trabajo
         document.getElementById("domiciliarios").style.display = "none";
         document.querySelector(".sidebar").style.display = "none";
 
-        // Mostrar la bienvenida
         document.querySelector(".hero").style.display = "block";
         document.getElementById("inicioSesion").style.display = "none";
         document.getElementById("registro").style.display = "none";
 
-        // Limpiar el margen lateral
         document.body.style.marginLeft = "0";
 
         alert("Sesión cerrada correctamente.");
