@@ -1,4 +1,6 @@
-/* CONFIGURACIÓN GENERAL */
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
 
 * {
     margin: 0;
@@ -6,331 +8,499 @@
     box-sizing: border-box;
 }
 
-
 body {
-
-    font-family: Arial, sans-serif;
-
-    background-color: #f1f4f8;
-
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f3f5f8;
     color: #263445;
-
+    min-height: 100vh;
 }
 
 
-/* ENCABEZADO */
+/* =========================================
+   2. ENCABEZADO
+========================================= */
 
 header {
-
-    background-color: #173b57;
-
+    background-color: #071525;
     color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
 
-    padding: 25px 40px;
+.contenedor-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 135px;
+    height: 125px;
+    object-fit: contain;
+    display: block;
+}
+
+.informacion-header h1 {
+    font-size: 23px;
+    margin-bottom: 7px;
+    color: white;
+}
+
+.informacion-header p {
+    font-size: 13px;
+    color: #cbd5e1;
 }
 
 
-header h1 {
-
-    font-size: 30px;
-
-    letter-spacing: 2px;
-
-}
-
-
-header p {
-
-    margin-top: 8px;
-
-}
-
-
-/* NAVEGACIÓN */
+/* =========================================
+   3. MENÚ DE NAVEGACIÓN
+========================================= */
 
 nav {
-
-    margin-top: 20px;
-
     display: flex;
-
-    gap: 20px;
-
+    align-items: center;
+    gap: 10px;
 }
-
 
 nav a {
-
-    color: white;
-
     text-decoration: none;
-
-    font-weight: bold;
-
+    color: #dce4ed;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
 }
-
 
 nav a:hover {
+    background-color: #263c55;
+    color: white;
+}
 
-    text-decoration: underline;
-
+nav a.activo {
+    background-color: #e52b24;
+    color: white;
 }
 
 
-/* CONTENIDO PRINCIPAL */
+/* =========================================
+   4. CONTENIDO PRINCIPAL
+========================================= */
 
 main {
-
-    width: 90%;
-
-    max-width: 1400px;
-
+    width: 92%;
+    max-width: 1450px;
     margin: 35px auto;
-
 }
 
 
-/* TARJETAS */
+/* =========================================
+   5. TÍTULO DE PÁGINA
+========================================= */
+
+.titulo-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: #e52b24;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.titulo-pagina h2 {
+    color: #10243d;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.titulo-pagina p {
+    color: #718096;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   6. TARJETAS
+========================================= */
 
 .formulario,
 .listado {
-
     background-color: white;
-
-    padding: 25px;
-
-    border-radius: 10px;
-
+    padding: 28px;
+    border-radius: 14px;
     margin-bottom: 25px;
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-
+    box-shadow: 0 4px 18px rgba(20, 35, 55, 0.06);
+    border: 1px solid #edf0f4;
 }
 
 
-/* TÍTULOS */
+/* =========================================
+   7. TÍTULOS DE SECCIÓN
+========================================= */
 
-h2 {
+.titulo-seccion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
 
-    margin-bottom: 20px;
+.titulo-seccion h3 {
+    color: #10243d;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
 
+.titulo-seccion p {
+    color: #8490a0;
+    font-size: 13px;
+}
+
+.icono-seccion {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background-color: #fff0ef;
+    color: #e52b24;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.contador {
+    margin-left: auto;
+    background-color: #edf2f8;
     color: #173b57;
-
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 
-/* FORMULARIOS */
+/* =========================================
+   8. FORMULARIOS
+========================================= */
 
 .formulario form {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 12px;
-
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
 
 label {
-
-    font-weight: bold;
-
+    font-size: 13px;
+    font-weight: 600;
+    color: #344256;
 }
-
 
 input,
 select {
-
     width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+    background-color: white;
+    color: #344256;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
 
-    padding: 12px;
+input:focus,
+select:focus {
+    border-color: #e52b24;
+    box-shadow: 0 0 0 3px rgba(229, 43, 36, 0.09);
+}
 
-    border: 1px solid #ccc;
+input::placeholder {
+    color: #a0a9b5;
+}
 
-    border-radius: 5px;
-
-    font-size: 14px;
-
+.acciones-formulario {
+    grid-column: 1 / -1;
+    margin-top: 5px;
 }
 
 
-/* BOTONES */
+/* =========================================
+   9. BOTONES
+========================================= */
 
 button {
-
-    background-color: #168b82;
-
-    color: white;
-
     border: none;
-
-    padding: 12px;
-
-    border-radius: 5px;
-
+    padding: 11px 16px;
+    border-radius: 7px;
     cursor: pointer;
-
-    font-weight: bold;
-
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
 }
-
 
 button:hover {
-
-    background-color: #116c65;
-
+    transform: translateY(-2px);
 }
 
+.boton-principal {
+    background-color: #e52b24;
+    color: white;
+    padding: 13px 22px;
+}
+
+.boton-principal:hover {
+    background-color: #c91f19;
+}
 
 .boton-guardar {
-
-    background-color: #168b82;
-
-    margin-bottom: 5px;
-
+    background-color: #173b57;
+    color: white;
 }
 
+.boton-guardar:hover {
+    background-color: #245577;
+}
 
 .boton-eliminar {
-
-    background-color: #c0392b;
-
+    background-color: #fff0ef;
+    color: #d62828;
 }
-
 
 .boton-eliminar:hover {
-
-    background-color: #922b21;
-
+    background-color: #d62828;
+    color: white;
 }
 
 
-/* TABLAS */
+/* =========================================
+   10. TABLAS
+========================================= */
 
 .tabla-contenedor {
-
     width: 100%;
-
     overflow-x: auto;
-
 }
-
 
 table {
-
     width: 100%;
-
     border-collapse: collapse;
-
-    min-width: 750px;
-
+    min-width: 850px;
 }
 
-
-th,
-td {
-
-    padding: 14px;
-
-    border-bottom: 1px solid #ddd;
-
-    text-align: left;
-
+thead {
+    background-color: #10243d;
 }
-
 
 th {
-
-    background-color: #173b57;
-
     color: white;
-
+    padding: 16px 13px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
+td {
+    padding: 13px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
 
 td input,
 td select {
-
     min-width: 110px;
+    padding: 10px;
+    font-size: 12px;
+}
 
+.acciones-tabla {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 115px;
+}
+
+.acciones-tabla form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.acciones-tabla button {
+    width: 100%;
+}
+
+.sin-registros {
+    text-align: center;
+    padding: 35px;
+    color: #8490a0;
 }
 
 
-/* ESTADOS */
+/* =========================================
+   11. DISPONIBILIDAD Y ESTADOS
+========================================= */
+
+.select-estado {
+    background-color: #f8fafc;
+}
 
 .estado {
-
-    background-color: #e8f5e9;
-
-    color: #247a39;
-
-    padding: 7px 10px;
-
-    border-radius: 5px;
-
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
     font-weight: bold;
+    white-space: nowrap;
+}
 
-    font-size: 13px;
+.estado.pendiente {
+    background-color: #fff2cc;
+    color: #956500;
+}
 
+.estado.camino {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.estado.entregada {
+    background-color: #d1fae5;
+    color: #047857;
 }
 
 
-/* MENSAJES */
+/* =========================================
+   12. MENSAJES
+========================================= */
 
 .mensaje {
-
-    padding: 14px;
-
+    padding: 14px 18px;
+    border-radius: 8px;
     margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
 
-    border-radius: 5px;
+.mensaje.exito {
+    background-color: #d1fae5;
+    color: #047857;
+    border-left: 4px solid #10b981;
+}
 
-    font-weight: bold;
-
+.mensaje.error {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border-left: 4px solid #ef4444;
 }
 
 
-.exito {
+/* =========================================
+   13. PIE DE PÁGINA
+========================================= */
 
-    background-color: #d4edda;
-
-    color: #155724;
-
+footer {
+    text-align: center;
+    padding: 22px;
+    background-color: #071525;
+    color: #cbd5e1;
+    font-size: 12px;
+    margin-top: 40px;
 }
 
 
-.error {
+/* =========================================
+   14. DISEÑO RESPONSIVE
+========================================= */
 
-    background-color: #f8d7da;
-
-    color: #721c24;
-
-}
-
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    main {
-
-        width: 95%;
-
-    }
+@media (max-width: 900px) {
 
     header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-        padding: 20px;
+    nav {
+        width: 100%;
+    }
 
+    nav a {
+        flex: 1;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .contenedor-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 115px;
+        height: 105px;
+    }
+
+    .informacion-header h1 {
+        font-size: 20px;
+    }
+
+    main {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .titulo-pagina h2 {
+        font-size: 23px;
     }
 
     .formulario,
     .listado {
+        padding: 18px;
+    }
 
-        padding: 15px;
+    .formulario form {
+        grid-template-columns: 1fr;
+    }
 
+    .acciones-formulario {
+        grid-column: auto;
+    }
+
+    .contador {
+        display: none;
     }
 
 }

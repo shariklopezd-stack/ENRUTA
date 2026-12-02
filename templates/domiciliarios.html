@@ -2,241 +2,315 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ENRUTA - Domiciliarios</title>
+    <title>ENRUTA | Domiciliarios</title>
 
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/estilos.css') }}">
-
 </head>
 
 <body>
 
-<header>
+    <!-- ENCABEZADO -->
 
-    <h1>ENRUTA</h1>
+    <header>
 
-    <p>Sistema de Gestión de Domicilios</p>
+        <div class="contenedor-header">
 
-    <nav>
-
-        <a href="/">Domiciliarios</a>
-
-        <a href="/entregas">Entregas</a>
-
-    </nav>
-
-</header>
-
-
-<main>
-
-    {% with mensajes = get_flashed_messages(with_categories=true) %}
-
-        {% for categoria, mensaje in mensajes %}
-
-            <div class="mensaje {{ categoria }}">
-                {{ mensaje }}
+            <div class="logo">
+                <img
+                    src="{{ url_for('static', filename='img/logo-enruta.webp') }}"
+                    alt="Logo ENRUTA"
+                >
             </div>
 
-        {% endfor %}
-
-    {% endwith %}
-
-
-    <!-- REGISTRAR DOMICILIARIO -->
-
-    <section class="formulario">
-
-        <h2>Registrar domiciliario</h2>
-
-        <form action="/registrar" method="POST">
-
-            <label>Nombre completo</label>
-
-            <input
-                type="text"
-                name="nombre"
-                placeholder="Ingrese el nombre"
-                required
-            >
-
-            <label>Teléfono</label>
-
-            <input
-                type="tel"
-                name="telefono"
-                placeholder="Ingrese el teléfono"
-                required
-            >
-
-            <button type="submit">
-                Registrar domiciliario
-            </button>
-
-        </form>
-
-    </section>
-
-
-    <!-- LISTADO -->
-
-    <section class="listado">
-
-        <h2>Domiciliarios registrados</h2>
-
-        <div class="tabla-contenedor">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>ID</th>
-
-                        <th>Nombre</th>
-
-                        <th>Teléfono</th>
-
-                        <th>Disponibilidad</th>
-
-                        <th>Acciones</th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                    {% for domiciliario in domiciliarios %}
-
-                    <tr>
-
-                        <td>{{ domiciliario.id }}</td>
-
-
-                        <td>
-
-                            <input
-                                type="text"
-                                name="nombre"
-                                value="{{ domiciliario.nombre }}"
-                                form="editar-{{ domiciliario.id }}"
-                                required
-                            >
-
-                        </td>
-
-
-                        <td>
-
-                            <input
-                                type="tel"
-                                name="telefono"
-                                value="{{ domiciliario.telefono }}"
-                                form="editar-{{ domiciliario.id }}"
-                                required
-                            >
-
-                        </td>
-
-
-                        <td>
-
-                            <select
-                                name="disponibilidad"
-                                form="editar-{{ domiciliario.id }}"
-                            >
-
-                                <option
-                                    value="Disponible"
-                                    {% if domiciliario.disponibilidad == 'Disponible' %}selected{% endif %}
-                                >
-
-                                    Disponible
-
-                                </option>
-
-
-                                <option
-                                    value="No disponible"
-                                    {% if domiciliario.disponibilidad == 'No disponible' %}selected{% endif %}
-                                >
-
-                                    No disponible
-
-                                </option>
-
-                            </select>
-
-                        </td>
-
-
-                        <td>
-
-                            <form
-                                id="editar-{{ domiciliario.id }}"
-                                action="/editar/{{ domiciliario.id }}"
-                                method="POST"
-                            >
-
-                                <button type="submit" class="boton-guardar">
-
-                                    Guardar
-
-                                </button>
-
-                            </form>
-
-
-                            <form
-                                action="/eliminar/{{ domiciliario.id }}"
-                                method="POST"
-                                onsubmit="return confirm('¿Deseas eliminar este domiciliario?')"
-                            >
-
-                                <button type="submit" class="boton-eliminar">
-
-                                    Eliminar
-
-                                </button>
-
-                            </form>
-
-                        </td>
-
-                    </tr>
-
-
-                    {% else %}
-
-                    <tr>
-
-                        <td colspan="5">
-
-                            No hay domiciliarios registrados.
-
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
+            <div class="informacion-header">
+                <h1>Panel de administración</h1>
+                <p>Gestiona tus domiciliarios y entregas</p>
+            </div>
 
         </div>
 
-    </section>
+        <!-- MENÚ DE NAVEGACIÓN -->
 
-</main>
+        <nav>
+            <a href="/" class="activo">Domiciliarios</a>
+            <a href="/entregas">Entregas</a>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+            {% for categoria, mensaje in mensajes %}
+
+                <div class="mensaje {{ categoria }}">
+                    {{ mensaje }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- TÍTULO -->
+
+        <section class="titulo-pagina">
+
+            <div>
+                <span class="etiqueta">ADMINISTRACIÓN</span>
+
+                <h2>Gestión de domiciliarios</h2>
+
+                <p>
+                    Administra la información y disponibilidad
+                    de los domiciliarios registrados.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FORMULARIO DE REGISTRO -->
+
+        <section class="formulario">
+
+            <div class="titulo-seccion">
+
+                <div class="icono-seccion">
+                    +
+                </div>
+
+                <div>
+                    <h3>Registrar domiciliario</h3>
+                    <p>Ingresa los datos del nuevo domiciliario.</p>
+                </div>
+
+            </div>
+
+
+            <form action="/registrar" method="POST">
+
+                <div class="grupo-campo">
+
+                    <label for="nombre">Nombre completo</label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej. Juan Pérez"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="grupo-campo">
+
+                    <label for="telefono">Teléfono</label>
+
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        placeholder="Ej. 3001234567"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="acciones-formulario">
+
+                    <button type="submit" class="boton-principal">
+                        + Registrar domiciliario
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- LISTADO DE DOMICILIARIOS -->
+
+        <section class="listado">
+
+            <div class="titulo-seccion">
+
+                <div>
+                    <h3>Domiciliarios registrados</h3>
+
+                    <p>
+                        Consulta y actualiza la información
+                        de tus domiciliarios.
+                    </p>
+                </div>
+
+                <span class="contador">
+                    {{ domiciliarios|length }} registrados
+                </span>
+
+            </div>
+
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre completo</th>
+                            <th>Teléfono</th>
+                            <th>Disponibilidad</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for domiciliario in domiciliarios %}
+
+                        <tr>
+
+                            <td>
+                                #{{ domiciliario.id }}
+                            </td>
+
+
+                            <td>
+
+                                <input
+                                    type="text"
+                                    name="nombre"
+                                    value="{{ domiciliario.nombre }}"
+                                    form="editar-{{ domiciliario.id }}"
+                                    required
+                                >
+
+                            </td>
+
+
+                            <td>
+
+                                <input
+                                    type="tel"
+                                    name="telefono"
+                                    value="{{ domiciliario.telefono }}"
+                                    form="editar-{{ domiciliario.id }}"
+                                    required
+                                >
+
+                            </td>
+
+
+                            <td>
+
+                                <select
+                                    name="disponibilidad"
+                                    form="editar-{{ domiciliario.id }}"
+                                    class="select-estado"
+                                >
+
+                                    <option
+                                        value="Disponible"
+                                        {% if domiciliario.disponibilidad == 'Disponible' %}selected{% endif %}
+                                    >
+                                        Disponible
+                                    </option>
+
+
+                                    <option
+                                        value="No disponible"
+                                        {% if domiciliario.disponibilidad == 'No disponible' %}selected{% endif %}
+                                    >
+                                        No disponible
+                                    </option>
+
+                                </select>
+
+                            </td>
+
+
+                            <td class="acciones-tabla">
+
+                                <form
+                                    id="editar-{{ domiciliario.id }}"
+                                    action="/editar/{{ domiciliario.id }}"
+                                    method="POST"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="boton-guardar"
+                                    >
+                                        Guardar
+                                    </button>
+
+                                </form>
+
+
+                                <form
+                                    action="/eliminar/{{ domiciliario.id }}"
+                                    method="POST"
+                                    onsubmit="return confirm('¿Deseas eliminar este domiciliario?')"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="boton-eliminar"
+                                    >
+                                        Eliminar
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="5" class="sin-registros">
+                                No hay domiciliarios registrados.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+        <p>ENRUTA © 2026 | Tu pedido, siempre en camino.</p>
+    </footer>
 
 </body>
 
