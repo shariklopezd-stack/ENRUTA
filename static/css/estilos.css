@@ -1,87 +1,336 @@
+/* CONFIGURACIÓN GENERAL */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+
 body {
+
     font-family: Arial, sans-serif;
+
     background-color: #f1f4f8;
+
     color: #263445;
+
 }
+
+
+/* ENCABEZADO */
 
 header {
+
     background-color: #173b57;
+
     color: white;
+
     padding: 25px 40px;
+
 }
+
 
 header h1 {
+
     font-size: 30px;
+
     letter-spacing: 2px;
+
 }
+
 
 header p {
+
     margin-top: 8px;
+
 }
 
-main {
-    width: 85%;
-    margin: 35px auto;
+
+/* NAVEGACIÓN */
+
+nav {
+
+    margin-top: 20px;
+
+    display: flex;
+
+    gap: 20px;
+
 }
+
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+
+nav a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+
+    width: 90%;
+
+    max-width: 1400px;
+
+    margin: 35px auto;
+
+}
+
+
+/* TARJETAS */
 
 .formulario,
 .listado {
+
     background-color: white;
+
     padding: 25px;
+
     border-radius: 10px;
+
     margin-bottom: 25px;
+
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+
 }
+
+
+/* TÍTULOS */
 
 h2 {
+
     margin-bottom: 20px;
+
     color: #173b57;
+
 }
 
-form {
+
+/* FORMULARIOS */
+
+.formulario form {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 12px;
+
 }
 
-input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+
+label {
+
+    font-weight: bold;
+
 }
+
+
+input,
+select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+}
+
+
+/* BOTONES */
 
 button {
+
     background-color: #168b82;
+
     color: white;
+
     border: none;
-    padding: 13px;
+
+    padding: 12px;
+
     border-radius: 5px;
+
     cursor: pointer;
+
     font-weight: bold;
+
 }
+
 
 button:hover {
+
     background-color: #116c65;
+
 }
+
+
+.boton-guardar {
+
+    background-color: #168b82;
+
+    margin-bottom: 5px;
+
+}
+
+
+.boton-eliminar {
+
+    background-color: #c0392b;
+
+}
+
+
+.boton-eliminar:hover {
+
+    background-color: #922b21;
+
+}
+
+
+/* TABLAS */
+
+.tabla-contenedor {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
 
 table {
+
     width: 100%;
+
     border-collapse: collapse;
+
+    min-width: 750px;
+
 }
 
-th, td {
+
+th,
+td {
+
     padding: 14px;
+
     border-bottom: 1px solid #ddd;
+
     text-align: left;
+
 }
+
 
 th {
+
     background-color: #173b57;
+
     color: white;
+
+}
+
+
+td input,
+td select {
+
+    min-width: 110px;
+
+}
+
+
+/* ESTADOS */
+
+.estado {
+
+    background-color: #e8f5e9;
+
+    color: #247a39;
+
+    padding: 7px 10px;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+}
+
+
+/* MENSAJES */
+
+.mensaje {
+
+    padding: 14px;
+
+    margin-bottom: 20px;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+}
+
+
+.exito {
+
+    background-color: #d4edda;
+
+    color: #155724;
+
+}
+
+
+.error {
+
+    background-color: #f8d7da;
+
+    color: #721c24;
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    main {
+
+        width: 95%;
+
+    }
+
+    header {
+
+        padding: 20px;
+
+    }
+
+    .formulario,
+    .listado {
+
+        padding: 15px;
+
+    }
+
 }

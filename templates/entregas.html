@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ENRUTA - Entregas</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/estilos.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>ENRUTA</h1>
+
+    <p>Sistema de Gestión de Domicilios</p>
+
+    <nav>
+
+        <a href="/">Domiciliarios</a>
+
+        <a href="/entregas">Entregas</a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+        {% for categoria, mensaje in mensajes %}
+
+            <div class="mensaje {{ categoria }}">
+                {{ mensaje }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- REGISTRO DE ENTREGAS -->
+
+    <section class="formulario">
+
+        <h2>Registrar nueva entrega</h2>
+
+        <form action="/registrar-entrega" method="POST">
+
+
+            <label>Nombre del cliente</label>
+
+            <input
+                type="text"
+                name="cliente"
+                placeholder="Ingrese el nombre del cliente"
+                required
+            >
+
+
+            <label>Dirección de entrega</label>
+
+            <input
+                type="text"
+                name="direccion"
+                placeholder="Ingrese la dirección"
+                required
+            >
+
+
+            <label>Teléfono del cliente</label>
+
+            <input
+                type="tel"
+                name="telefono"
+                placeholder="Ingrese el teléfono"
+                required
+            >
+
+
+            <label>Domiciliario asignado</label>
+
+            <select name="domiciliario_id" required>
+
+                <option value="">
+                    Seleccione un domiciliario
+                </option>
+
+
+                {% for domiciliario in domiciliarios %}
+
+                    {% if domiciliario.disponibilidad == 'Disponible' %}
+
+                        <option value="{{ domiciliario.id }}">
+
+                            {{ domiciliario.nombre }}
+
+                        </option>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </select>
+
+
+            <label>Fecha de entrega</label>
+
+            <input
+                type="date"
+                name="fecha"
+                required
+            >
+
+
+            <button type="submit">
+
+                Registrar entrega
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- LISTADO DE ENTREGAS -->
+
+    <section class="listado">
+
+        <h2>Entregas registradas</h2>
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Cliente</th>
+
+                        <th>Dirección</th>
+
+                        <th>Teléfono</th>
+
+                        <th>Domiciliario</th>
+
+                        <th>Fecha</th>
+
+                        <th>Estado</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for entrega in entregas %}
+
+                    <tr>
+
+                        <td>{{ entrega.id }}</td>
+
+                        <td>{{ entrega.cliente }}</td>
+
+                        <td>{{ entrega.direccion }}</td>
+
+                        <td>{{ entrega.telefono }}</td>
+
+                        <td>
+                            {{ entrega.domiciliario or 'Sin asignar' }}
+                        </td>
+
+                        <td>{{ entrega.fecha }}</td>
+
+
+                        <td>
+
+                            <span class="estado">
+
+                                {{ entrega.estado }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <form
+                                action="/actualizar-entrega/{{ entrega.id }}"
+                                method="POST"
+                            >
+
+                                <select name="estado">
+
+                                    <option value="Pendiente"
+                                        {% if entrega.estado == 'Pendiente' %}selected{% endif %}>
+                                        Pendiente
+                                    </option>
+
+                                    <option value="En camino"
+                                        {% if entrega.estado == 'En camino' %}selected{% endif %}>
+                                        En camino
+                                    </option>
+
+                                    <option value="Entregada"
+                                        {% if entrega.estado == 'Entregada' %}selected{% endif %}>
+                                        Entregada
+                                    </option>
+
+                                </select>
+
+                                <button type="submit" class="boton-guardar">
+
+                                    Actualizar
+
+                                </button>
+
+                            </form>
+
+
+                            <form
+                                action="/eliminar-entrega/{{ entrega.id }}"
+                                method="POST"
+                                onsubmit="return confirm('¿Deseas eliminar esta entrega?')"
+                            >
+
+                                <button type="submit" class="boton-eliminar">
+
+                                    Eliminar
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="8">
+
+                            No hay entregas registradas.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>
